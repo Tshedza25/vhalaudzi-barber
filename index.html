@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vhalaudzi The Barber - Fresh Fade, Fresh You</title>
+<meta name="author" content="Tshedza Mbedzi">
+<style>
+body{margin:0;font-family:Arial;background:#0f0f0f;color:white;text-align:center}
+header{padding:50px 20px;background:linear-gradient(180deg,#000,#1a1a1a)}
+h1{font-size:42px;margin:10px 0}.gold{color:#d4af37}
+.btn{display:inline-block;background:#d4af37;color:black;padding:14px 28px;border-radius:30px;font-weight:bold;text-decoration:none;margin:10px}
+section{padding:30px 20px;max-width:600px;margin:auto}
+.card{background:#1e1e1e;padding:20px;border-radius:15px;margin:15px 0;text-align:left}
+input,select{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:none}
+.creator{background:#d4af37;color:black;padding:20px;border-radius:15px;margin:20px}
+</style></head><body>
+<header>
+<h1>👑 <span class="gold">VHAlAUDZI</span><br>THE BARBER</h1>
+<p>Fresh Fade, Fresh You ✂️</p>
+<p>Mavhode | Thohoyandou | Limpopo</p>
+<a class="btn" href="#book">BOOK NOW</a>
+<a class="btn" href="#services">VIEW PRICES</a>
+</header>
+
+<section>
+<h2>About — Meet Khuliso Mulaudzi</h2>
+<img src="f849ed5f-b2a4-4e3c-9aca-4cbc2f5e6b53.jpg" style="width:100%;border-radius:15px;margin:10px 0">
+<p>Khuliso Mulaudzi from Mavhode, Limpopo. Cutting since 2016. Civil Engineer by profession, Barber by passion.</p>
+<p>Clean fades. Sharp line-ups. Fresh confidence. Every client leaves looking like a king.</p>
+</section>
+
+<section id="services">
+<h2>Services & Prices</h2>
+<div class="card">✂️ Haircut — R100<br>🔥 Fade / Taper — R120<br>🧔 Beard Trim — R50<br>👑 Cut + Beard — R150<br>💈 Kids Cut — R80<br>✨ Dreadlocks / Styling — R150+</div>
+<p>📍 Mavhode, Thohoyandou<br>🕐 Mon - Sat: 08:00 - 18:00 | Sun: 10:00 - 15:00</p>
+<p>📱 TikTok: @vhalaudzi_the_barber | Facebook: Vhalaudzi The Barber</p>
+</section>
+
+<section id="book">
+<h2>Book Your Chair</h2>
+<div class="card">
+<input id="name" placeholder="Your Name">
+<input id="phone" placeholder="Your Phone">
+<select id="cut"><option>Haircut - R100</option><option>Fade / Taper - R120</option><option>Beard Trim - R50</option><option>Cut + Beard - R150</option><option>Kids Cut - R80</option></select>
+<input id="date" type="date"><input id="time" type="time">
+<button class="btn" onclick="book()" style="width:100%;border:none">Confirm Booking on WhatsApp</button>
+</div>
+</section>
+
+<section>
+<img src="51c22b9f-ab8c-4891-acea40722.jpg" style="width:100px;height:100px;border-radius:50%;object-fit:cover;display:block;margin:10px auto">
+<div class="creator"><b>Website Created By Mbedzi Tshedza</b><br>📞 063 662 8333 | Web Developer<br>Building websites for Limpopo businesses 👑</div>
+</section>
+<script>
+function book(){
+let n=document.getElementById('name').value;
+let c=document.getElementById('cut').value;
+let d=document.getElementById('date').value;
+let t=document.getElementById('time').value;
+let msg="Hi Vhalaudzi! I want to book: "+c+" | Name: "+n+" | Date: "+d+" | Time: "+t;
+window.open("https://wa.me/27636628333?text="+encodeURIComponent(msg));
+}
+</script>
+</body></html>
