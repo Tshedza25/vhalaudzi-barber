@@ -1,6 +1,81 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Book - Vhalaudzi</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}header{background:#111;color:#fff;padding:18px;text-align:center}header p{color:#ffcc00;font-weight:bold}nav{background:#222;padding:10px;text-align:center}nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold}.section{padding:22px;background:#fff;margin:12px;border-radius:14px;text-align:center}.btn{display:inline-block;background:#25D366;color:#fff;padding:15px 25px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:15px}footer{background:#000;color:#aaa;text-align:center;padding:15px;font-size:13px}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book - Vhalaudzi The Barber</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+header{background:#111;color:#fff;padding:18px;text-align:center}
+header p{color:#ffcc00;font-weight:bold}
+nav{background:#222;padding:12px;text-align:center}
+nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold}
+.section{padding:22px;background:#fff;margin:12px;border-radius:14px}
+label{font-weight:bold;display:block;margin-top:14px;margin-bottom:5px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ccc;border-radius:10px;font-size:16px}
+.btn{width:100%;background:#25D366;color:#fff;padding:15px;border:none;border-radius:25px;font-weight:bold;font-size:17px;margin-top:18px}
+footer{background:#000;color:#aaa;text-align:center;padding:15px;font-size:13px}
+</style>
+</head>
+<body>
+
 <header><h1>💈 VHALAUDZI THE BARBER</h1><p>BOOK NOW</p></header>
 <nav><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Prices</a><a href="book.html">Book</a><a href="contact.html">Contact</a></nav>
-<div class="section"><h3>📱 Book Your Cut</h3><br><p>Tap below to book on WhatsApp</p><p><b>076 551 4279</b></p><a class="btn" href="https://wa.me/27765514279?text=Hi Vhalaudzi, I want to book a haircut">Book on WhatsApp</a><br><br><p>Walk-ins also welcome!</p></div>
+
+<div class="section">
+<h3>📱 Book Your Cut</h3>
+<p>Fill in everything, then press Book — it will send to Vhalaudzi on WhatsApp!</p>
+
+<form onsubmit="bookNow(event)">
+<label>Your Name *</label>
+<input id="name" type="text" placeholder="e.g. Thabo" required>
+
+<label>Your Phone / Contact *</label>
+<input id="phone" type="tel" placeholder="e.g. 076 123 4567" required>
+
+<label>Which Cut? *</label>
+<select id="cut" required>
+<option value="">-- Choose Cut --</option>
+<option>Chiskop - R30</option>
+<option>Long Fade - R50</option>
+<option>Long Fade + Dye - R60</option>
+<option>Taper Fade - R50</option>
+<option>Taper Fade + Dye - R60</option>
+<option>Short Fade - R50</option>
+<option>Short Fade + Dye - R50</option>
+<option>House Call - R60</option>
+<option>Trimmer Only - R20</option>
+</select>
+
+<label>Date You Want *</label>
+<input id="date" type="date" required>
+
+<label>Time You Want *</label>
+<input id="time" type="time" required>
+
+<label>Extra Message (Optional)</label>
+<textarea id="msg" rows="3" placeholder="e.g. I want it clean, for birthday..."></textarea>
+
+<button class="btn" type="submit">✅ Book on WhatsApp - 076 551 4279</button>
+</form>
+<p style="text-align:center;margin-top:10px;font-size:13px;color:#666">Walk-ins also welcome in Malamulele!</p>
+</div>
+
 <footer>Barber: Khuliso Mulaudzi | Developer: Mbedzi Tshedza</footer>
-</body></html>
+
+<script>
+function bookNow(e){
+e.preventDefault();
+var name=document.getElementById('name').value;
+var phone=document.getElementById('phone').value;
+var cut=document.getElementById('cut').value;
+var date=document.getElementById('date').value;
+var time=document.getElementById('time').value;
+var msg=document.getElementById('msg').value;
+var text="Hi Vhalaudzi! I want to BOOK:%0A%0A👤 Name: "+name+"%0A📞 My Contact: "+phone+"%0A💈 Cut: "+cut+"%0A📅 Date: "+date+"%0A⏰ Time: "+time+"%0A📝 Message: "+msg;
+window.open("https://wa.me/27765514279?text="+text,"_blank");
+}
+</script>
+
+</body>
+</html>
