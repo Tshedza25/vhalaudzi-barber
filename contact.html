@@ -1,7 +1,67 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Contact - Vhalaudzi</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}header{background:#111;color:#fff;padding:18px;text-align:center}header p{color:#ffcc00;font-weight:bold}nav{background:#222;padding:10px;text-align:center}nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold}.section{padding:22px;background:#fff;margin:12px;border-radius:14px}.btn{display:inline-block;background:#25D366;color:#fff;padding:13px 24px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:10px}footer{background:#000;color:#aaa;text-align:center;padding:15px;font-size:13px}</style></head><body>
-<header><h1>💈 VHALAUDZI THE BARBER</h1><p>CONTACT US</p></header>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Vhalaudzi The Barber</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+header{background:#111;color:#fff;padding:18px;text-align:center}
+header p{color:#ffcc00;font-weight:bold}
+nav{background:#222;padding:12px;text-align:center}
+nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold}
+.section{padding:22px;background:#fff;margin:12px;border-radius:14px;text-align:center}
+.btn{display:block;background:#25D366;color:#fff;padding:15px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:12px}
+.btn-blue{background:#1a73e8}
+.btn-dark{background:#111}
+footer{background:#000;color:#aaa;text-align:center;padding:15px;font-size:13px}
+</style>
+</head>
+<body>
+
+<header><h1>💈 VHALAUDZI THE BARBER</h1><p>CONTACT & LOCATION</p></header>
 <nav><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Prices</a><a href="book.html">Book</a><a href="contact.html">Contact</a></nav>
-<div class="section"><h3>📍 Find Us</h3><br><p><b>Location:</b> Malamulele, Limpopo</p><p><b>Call / WhatsApp:</b> 076 551 4279</p><p><b>Open:</b> Mon - Sun | 08:00 - 18:00</p><br><a class="btn" href="https://wa.me/27765514279?text=Hi Vhalaudzi">Chat on WhatsApp</a></div>
-<div class="section"><p><b>Barber:</b> Khuliso Mulaudzi</p><p><b>Developer:</b> Mbedzi Tshedza</p></div>
+
+<div class="section">
+<h3>📍 Find Us</h3><br>
+<p><b>Location:</b> Malamulele, Limpopo</p>
+<p><b>Call / WhatsApp:</b> 076 551 4279</p>
+<p><b>Open:</b> Mon - Sun | 08:00 - 18:00</p>
+
+<!-- PRESS TO LOCATE ON MAP -->
+<a class="btn btn-blue" href="https://www.google.com/maps/search/?api=1&query=Malamulele+Limpopo" target="_blank">📍 PRESS HERE - See Location on Map</a>
+
+<!-- PRESS TO GET DIRECTIONS FROM YOUR LOCATION -->
+<a class="btn btn-dark" href="javascript:void(0)" onclick="getDirections()">🧭 PRESS HERE - Directions From My Location</a>
+
+<a class="btn" href="https://wa.me/27765514279?text=Hi Vhalaudzi, where exactly are you in Malamulele?">💬 Chat on WhatsApp</a>
+<a class="btn btn-dark" href="tel:0765514279">📞 Call 076 551 4279</a>
+
+<p style="margin-top:15px;font-size:13px;color:#666">Tap Location - Google Maps will open and show you exactly where we are in Malamulele!</p>
+</div>
+
+<div class="section">
+<p><b>Barber:</b> Khuliso Mulaudzi</p>
+<p><b>Developer:</b> Mbedzi Tshedza</p>
+</div>
+
 <footer>Vhalaudzi The Barber © 2026 | Malamulele</footer>
-</body></html>
+
+<script>
+function getDirections(){
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat=pos.coords.latitude;
+      var lng=pos.coords.longitude;
+      window.open("https://www.google.com/maps/dir/"+lat+","+lng+"/Malamulele+Limpopo","_blank");
+    }, function(){
+      window.open("https://www.google.com/maps/dir//Malamulele+Limpopo","_blank");
+    });
+  } else {
+    window.open("https://www.google.com/maps/dir//Malamulele+Limpopo","_blank");
+  }
+}
+</script>
+
+</body>
+</html>
