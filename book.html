@@ -15,6 +15,9 @@ label{font-weight:bold;display:block;margin-top:14px;margin-bottom:5px}
 input,select,textarea{width:100%;padding:13px;border:1px solid #ccc;border-radius:10px;font-size:16px}
 .btn{width:100%;background:#25D366;color:#fff;padding:15px;border:none;border-radius:25px;font-weight:bold;font-size:17px;margin-top:18px}
 footer{background:#000;color:#aaa;text-align:center;padding:15px;font-size:13px}
+/* ADDED ONLY - PAYMENT STYLE */
+.paybox{background:#fff8e1;border:2px solid #ffcc00;padding:15px;border-radius:12px;margin-top:14px;text-align:center}
+.total{font-size:22px;font-weight:bold;color:#111;margin-top:10px}
 </style>
 </head>
 <body>
@@ -47,6 +50,21 @@ footer{background:#000;color:#aaa;text-align:center;padding:15px;font-size:13px}
 <option>Trimmer Only - R20</option>
 </select>
 
+<!-- ADDED ONLY - PAYMENT PART START -->
+<div class="paybox">
+<p>💰 Cut Price: <span id="cutPrice">R0</span><br>
++ R20 Booking Fee<br>
+<span class="total">Total to Pay: <span id="totalPrice">R0</span></span></p>
+<h3 style="margin-top:12px">📱 Pay with PayShap (ALL BANKS)</h3>
+<p>1. Open YOUR bank app (any bank)<br>
+2. Tap <b>PayShap</b><br>
+3. Send to: <b>076 551 4279</b><br>
+4. Amount: <b id="payAmount">R0</b><br>
+5. Reference: Your Name</p>
+<p style="font-size:13px;color:#666;margin-top:8px">Works with Capitec, FNB, Standard Bank, Absa, Nedbank, TymeBank - all banks!</p>
+</div>
+<!-- ADDED ONLY - PAYMENT PART END -->
+
 <label>Date You Want *</label>
 <input id="date" type="date" required>
 
@@ -64,6 +82,19 @@ footer{background:#000;color:#aaa;text-align:center;padding:15px;font-size:13px}
 <footer>Barber: Khuliso Mulaudzi | Developer: Mbedzi Tshedza</footer>
 
 <script>
+// ADDED ONLY - CALCULATE TOTAL
+document.getElementById('cut').addEventListener('change', function(){
+var txt = this.options[this.selectedIndex].text;
+var m = txt.match(/R(\d+)/);
+if(m){
+var price = parseInt(m[1]);
+var total = price + 20;
+document.getElementById('cutPrice').innerText = 'R' + price;
+document.getElementById('totalPrice').innerText = 'R' + total;
+document.getElementById('payAmount').innerText = 'R' + total;
+}
+});
+
 function bookNow(e){
 e.preventDefault();
 var name=document.getElementById('name').value;
@@ -72,7 +103,10 @@ var cut=document.getElementById('cut').value;
 var date=document.getElementById('date').value;
 var time=document.getElementById('time').value;
 var msg=document.getElementById('msg').value;
-var text="Hi Vhalaudzi! I want to BOOK:%0A%0A👤 Name: "+name+"%0A📞 My Contact: "+phone+"%0A💈 Cut: "+cut+"%0A📅 Date: "+date+"%0A⏰ Time: "+time+"%0A📝 Message: "+msg;
+// ADDED ONLY - TOTAL FOR WHATSAPP
+var m2 = cut.match(/R(\d+)/);
+var totalText = m2 ? " (Total incl R20 booking fee: R" + (parseInt(m2[1])+20) + " PAID via PayShap)" : "";
+var text="Hi Vhalaudzi! I want to BOOK:%0A%0A👤 Name: "+name+"%0A📞 My Contact: "+phone+"%0A💈 Cut: "+cut+totalText+"%0A📅 Date: "+date+"%0A⏰ Time: "+time+"%0A📝 Message: "+msg;
 window.open("https://wa.me/27765514279?text="+text,"_blank");
 }
 </script>
