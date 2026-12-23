@@ -101,15 +101,7 @@ document.getElementById('payAmount').innerText = 'R' + total;
 });
 
 function bookNow(e){
-    function payNow(){
-  var txt = document.getElementById('cut').value;
-  var m = txt.match(/R(\d+)/);
-  if(!m){ alert("Please choose a cut first"); return; }
-  var total = parseInt(m[1]) + 20;
-  var num = "0765514279";
-  navigator.clipboard.writeText(num);
-  document.getElementById('payMsg').innerText = "✅ Copied PayShap number " + num + " + Amount R" + total + " - Now open YOUR bank app > PayShap > Paste & Pay!";
-  alert("PayShap number copied: " + num + "\nAmount: R" + total + "\n\nNow open YOUR bank app > PayShap > Paste number & Pay R" + total);
+    
 
 e.preventDefault();
 var name=document.getElementById('name').value;
@@ -123,8 +115,17 @@ var m2 = cut.match(/R(\d+)/);
 var totalText = m2 ? " (Total incl R20 booking fee: R" + (parseInt(m2[1])+20) + " PAID via PayShap)" : "";
 var text="Hi Vhalaudzi! I want to BOOK:%0A%0A👤 Name: "+name+"%0A📞 My Contact: "+phone+"%0A💈 Cut: "+cut+totalText+"%0A📅 Date: "+date+"%0A⏰ Time: "+time+"%0A📝 Message: "+msg;
 window.open("https://wa.me/27765514279?text="+text,"_blank");
-}}
-
+}
+function payNow(){
+  var txt = document.getElementById('cut').value;
+  var m = txt.match(/R(\d+)/);
+  if(!m){ alert("Please choose a cut first"); return; }
+  var total = parseInt(m[1]) + 20;
+  var num = "0765514279";
+  navigator.clipboard.writeText(num);
+  document.getElementById('payMsg').innerText = "✅ Copied PayShap number " + num + " + Amount R" + total + " - Now open YOUR bank app > PayShap > Paste & Pay!";
+  alert("PayShap number copied: " + num + "\nAmount: R" + total + "\n\nNow open YOUR bank app > PayShap > Paste number & Pay R" + total);
+}
 </script>
 
 </body>
